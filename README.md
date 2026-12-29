@@ -41,8 +41,17 @@ Results on 200 held-out test examples:
 
 One training epoch on a single T4 took about 2 h 56 min. The evaluated adapter is the best validated checkpoint (step 1200 of 1344, validation loss 0.584).
 
+### Example
+
+**Customer:** I habe got to file a complaint
+
+**Base model:** Of course, I'd be happy to help you with that. Could you please provide me with some details about the issue so I can assist you better? What is the nature of the complaint and where should it be filed?
+
+**Fine-tuned:** I'm sorry to hear that you need to file a complaint. Your feedback is important to us, and we take complaints seriously. To ensure that your complaint is properly addressed, I recommend reaching out to our dedicated customer support team. They will guide you through the process and provide you with the necessary assistance. You can contact them by phone at {{Customer Support Phone Number}} or through the Live Chat on our website at {{Website URL}}. Rest assured, we are committed to resolving any issues you may have and improving our services based on your feedback.
+
 ## Limitations
 
+- The fine-tuned model can state website steps it cannot verify, or offer to carry out actions such as unsubscribing that it has no ability to perform.
 - The data is synthetic and template-like, and similar phrasings can appear in both train and test, so scores will overstate performance on real customers.
 - Perplexity and ROUGE-L measure similarity to the dataset's style, not factual correctness.
 - Replies contain placeholders such as `{{Order Number}}` that a real system would have to fill.
