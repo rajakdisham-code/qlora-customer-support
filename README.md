@@ -32,7 +32,14 @@ python app.py --adapter outputs/full/adapter --share
 
 `evaluate.py` compares the base and fine-tuned model on 200 test examples using reply perplexity (lower is better) and ROUGE-L (higher is better), and saves side-by-side answers to `results/samples.jsonl`.
 
-Results: not yet run.
+Results on 200 held-out test examples:
+
+| Model | Perplexity | ROUGE-L |
+|---|---:|---:|
+| Base | 6.24 | 0.207 |
+| Fine-tuned | 1.77 | 0.437 |
+
+One training epoch on a single T4 took about 2 h 56 min. The evaluated adapter is the best validated checkpoint (step 1200 of 1344, validation loss 0.584).
 
 ## Limitations
 
