@@ -1,0 +1,10 @@
+torch>=2.2
+transformers>=4.45,<5
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.33
+datasets>=2.20
+pandas
+scikit-learn
+rouge-score
+gradio
