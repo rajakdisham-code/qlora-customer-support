@@ -41,6 +41,16 @@ Results on 200 held-out test examples:
 
 One training epoch on a single T4 took about 2 h 56 min. The evaluated adapter is the best validated checkpoint (step 1200 of 1344, validation loss 0.584).
 
+### Sanity checks (`python analyze.py`)
+
+| Method | ROUGE-L | 95% CI |
+|---|---:|---:|
+| Base model | 0.207 | 0.198 to 0.216 |
+| Retrieval (reply of the most similar training question) | 0.375 | 0.358 to 0.392 |
+| Fine-tuned model | 0.437 | 0.419 to 0.455 |
+
+The fine-tuned model scores higher than the base model on 196 of 200 examples. Simple retrieval also does well, which shows how template-like the dataset is: 14.5% of test questions appear in training after normalizing case and punctuation, and most others have a close paraphrase there.
+
 ### Example
 
 **Customer:** I habe got to file a complaint
