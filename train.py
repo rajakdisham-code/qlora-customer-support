@@ -6,8 +6,8 @@ os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")  # one GPU, also on Kaggle T4
 import argparse
 
 import torch
-from datasets import load_dataset
-from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from datasets import concatenate_datasets, load_dataset
+from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
 from transformers import Trainer, TrainingArguments, set_seed
 from transformers.trainer_utils import get_last_checkpoint
 
@@ -21,6 +21,10 @@ def main():
     parser.add_argument("--max_length", type=int, default=768)
     parser.add_argument("--epochs", type=float, default=1)
     parser.add_argument("--limit", type=int, help="train on N examples (smoke test)")
+    parser.add_argument("--adapter", help="continue training from this adapter")
+    parser.add_argument("--extra", help="extra JSONL examples to mix into training")
+    parser.add_argument("--sample", type=int, help="random N original examples to use")
+    parser.add_argument("--lr", type=float, default=2e-4)
     args = parser.parse_args()
     set_seed(42)
 
@@ -45,7 +49,16 @@ def main():
         print(f"kept {len(split)}/{total} examples within {args.max_length} tokens")
         return split
 
-    train = tokenize(data["train"])
+    train_data = data["train"]
+    if args.sample:
+        train_data = train_data.shuffle(seed=42).select(range(min(args.sample, len(train_data))))
+    if args.extra:
+        extra = load_dataset("json", data_files=args.extra, split="train")
+        columns = ["instruction", "response"]
+        train_data = concatenate_datasets(
+            [train_data.select_columns(columns)] + [extra.select_columns(columns)] * 3
+        ).shuffle(seed=42)
+    train = tokenize(train_data)
     if args.limit:
         train = train.select(range(min(args.limit, len(train))))
     val = tokenize(data["validation"].shuffle(seed=42).select(range(500)))
@@ -68,20 +81,23 @@ def main():
     model = prepare_model_for_kbit_training(
         model, gradient_checkpointing_kwargs={"use_reentrant": False}
     )
-    model = get_peft_model(
-        model,
-        LoraConfig(
-            r=16,
-            lora_alpha=32,
-            lora_dropout=0.05,
-            bias="none",
-            task_type="CAUSAL_LM",
-            target_modules=[
-                "q_proj", "k_proj", "v_proj", "o_proj",
-                "gate_proj", "up_proj", "down_proj",
-            ],
-        ),
-    )
+    if args.adapter:
+        model = PeftModel.from_pretrained(model, args.adapter, is_trainable=True)
+    else:
+        model = get_peft_model(
+            model,
+            LoraConfig(
+                r=16,
+                lora_alpha=32,
+                lora_dropout=0.05,
+                bias="none",
+                task_type="CAUSAL_LM",
+                target_modules=[
+                    "q_proj", "k_proj", "v_proj", "o_proj",
+                    "gate_proj", "up_proj", "down_proj",
+                ],
+            ),
+        )
     model.print_trainable_parameters()
 
     checkpoints = os.path.join(args.output_dir, "checkpoints")
@@ -91,7 +107,7 @@ def main():
         per_device_train_batch_size=4,
         per_device_eval_batch_size=4,
         gradient_accumulation_steps=4,
-        learning_rate=2e-4,
+        learning_rate=args.lr,
         warmup_ratio=0.05,
         lr_scheduler_type="cosine",
         optim="paged_adamw_8bit",

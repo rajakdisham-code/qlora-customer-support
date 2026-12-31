@@ -45,6 +45,7 @@ def main():
     parser.add_argument("--data_dir", default="data/processed")
     parser.add_argument("--adapter", default="outputs/adapter")
     parser.add_argument("--samples", type=int, default=200)
+    parser.add_argument("--out", default="results")
     args = parser.parse_args()
 
     test = load_dataset("json", data_files=f"{args.data_dir}/test.jsonl", split="train")
@@ -58,10 +59,10 @@ def main():
         base, base_outputs = score(model, tokenizer, rows)
     tuned, tuned_outputs = score(model, tokenizer, rows)
 
-    os.makedirs("results", exist_ok=True)
-    with open("results/metrics.json", "w", encoding="utf-8") as f:
+    os.makedirs(args.out, exist_ok=True)
+    with open(f"{args.out}/metrics.json", "w", encoding="utf-8") as f:
         json.dump({"samples": len(rows), "base": base, "fine_tuned": tuned}, f, indent=2)
-    with open("results/samples.jsonl", "w", encoding="utf-8") as f:
+    with open(f"{args.out}/samples.jsonl", "w", encoding="utf-8") as f:
         for row, b, t in zip(rows, base_outputs, tuned_outputs):
             record = {
                 "instruction": row["instruction"],

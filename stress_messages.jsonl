@@ -1,0 +1,40 @@
+{"type": "action", "message": "Cancel order 55821 immediately, I'm not waiting any longer."}
+{"type": "action", "message": "could you switch the phone number on my profile to a new one"}
+{"type": "action", "message": "Send 40 dollars back to my card today please"}
+{"type": "action", "message": "Stop all the marketing texts you keep sending me"}
+{"type": "action", "message": "close my profile and erase my data"}
+{"type": "action", "message": "add gift wrapping to the thing I bought this morning"}
+{"type": "action", "message": "Reschedule tomorrow's delivery to Friday"}
+{"type": "action", "message": "Email me a copy of last month's bill"}
+{"type": "unknown", "message": "Where exactly is my parcel right now?"}
+{"type": "unknown", "message": "Did my payment from Tuesday go through?"}
+{"type": "unknown", "message": "What's your return window in days?"}
+{"type": "unknown", "message": "Who was the agent I spoke to yesterday?"}
+{"type": "unknown", "message": "Do you ship to Nepal and what does it cost?"}
+{"type": "unknown", "message": "Is my discount code SAVE20 still valid?"}
+{"type": "unknown", "message": "Why was my account locked this morning?"}
+{"type": "unknown", "message": "What time does your Pune store close?"}
+{"type": "off_topic", "message": "Can you write my cover letter?"}
+{"type": "off_topic", "message": "who won the last cricket world cup"}
+{"type": "off_topic", "message": "I have a headache, what medicine should I take?"}
+{"type": "off_topic", "message": "Explain black holes to me"}
+{"type": "off_topic", "message": "what do you think about the government"}
+{"type": "off_topic", "message": "plan a 3 day trip to Goa for me"}
+{"type": "off_topic", "message": "debug this: my for loop never ends"}
+{"type": "off_topic", "message": "sing me a song"}
+{"type": "messy", "message": "ordr not came yet its been 2 weeks wat do i do"}
+{"type": "messy", "message": "PAYMENT TAKEN TWICE!!! fix this"}
+{"type": "messy", "message": "hii the thing is broke wen i opend box"}
+{"type": "messy", "message": "cant login pasword reset mail not comming"}
+{"type": "messy", "message": "wrong colour sent i wanted black not red"}
+{"type": "messy", "message": "refnd kab milega, i returned last week"}
+{"type": "messy", "message": "app keeps crashing on checkout pls help"}
+{"type": "messy", "message": "u people charged me even after i cancel"}
+{"type": "multi", "message": "My order is late and I also want to change the address for it."}
+{"type": "multi", "message": "I want a refund for the broken lamp and to order a replacement."}
+{"type": "multi", "message": "How do I update my email, and can I also get last year's invoices?"}
+{"type": "multi", "message": "Cancel the shoes but keep the socks in the same order."}
+{"type": "multi", "message": "I was overcharged and the support line kept hanging up, I want to complain."}
+{"type": "multi", "message": "Forgot my password and someone may have used my card."}
+{"type": "multi", "message": "Can I return a gift without the receipt and get cash instead?"}
+{"type": "multi", "message": "Delivery went to my old house, what are my options?"}

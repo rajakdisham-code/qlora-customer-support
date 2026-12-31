@@ -29,9 +29,9 @@ def load_base_model():
     )
 
 
-def prompt_text(tokenizer, instruction):
+def prompt_text(tokenizer, instruction, system=SYSTEM_PROMPT):
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": system},
         {"role": "user", "content": instruction},
     ]
     return tokenizer.apply_chat_template(
@@ -52,9 +52,9 @@ def encode(tokenizer, instruction, response):
 
 
 @torch.no_grad()
-def generate(model, tokenizer, instruction, max_new_tokens=384):
+def generate(model, tokenizer, instruction, max_new_tokens=384, system=SYSTEM_PROMPT):
     inputs = tokenizer(
-        prompt_text(tokenizer, instruction),
+        prompt_text(tokenizer, instruction, system),
         return_tensors="pt",
         add_special_tokens=False,
     ).to(model.device)
