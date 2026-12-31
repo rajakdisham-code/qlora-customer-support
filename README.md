@@ -152,7 +152,17 @@ For example, missing items in an order got steps for a sign-up problem. ROUGE-L 
 
 ## Demo safeguard
 
-`app.py` uses v1 and appends a note when a regex finds that the reply offers to act. This is a heuristic that will miss some phrasings, and its recall has not been measured.
+`app.py` uses v1 and appends a note when a regex finds that the reply offers to act. This is a heuristic.
+
+An in-sample check on the saved v1 stress replies, using the same one-labeller labels as above:
+
+| 16 action and unanswerable messages | Result |
+|---|---:|
+| False claims caught | 10/13 |
+| False claims missed | 3/13 |
+| Warned on replies labelled claim-free | 2/3 |
+
+All 3 misses use "we" or "us" phrasing. The note also appeared on 5 of 8 off-topic replies, where an account warning is not relevant. These messages had been seen before the check, so it does not show how the rule performs on new ones.
 
 ## Limitations
 
